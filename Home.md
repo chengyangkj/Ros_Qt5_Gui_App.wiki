@@ -20,7 +20,7 @@ A：见博客：https://blog.csdn.net/qq_38441692/article/details/105158790?utm_
 ### 4，终端运行qtcreator，不能正常打开，报错pluging ..... “xcb”
 A：一般是把qtcreator相关的库放到了环境变量，然后起依赖qt相关的库导致库冲突，取消环境变量的设置即可
 ### 5，QObject::connect: Cannot queue arguments of type 'QVector<int>'
-(Make sure 'QVector<int>' is registered using qRegisterMetaType().) 出现以下提示是什么原因？
+```(Make sure 'QVector<int>' is registered using qRegisterMetaType().)``` 出现以下提示是什么原因？
 不是qt元类型，不能在信号中传递，在main函数注册为qt元类型
 qRegisterMetaType<QVector<int>>("QVector<int>");
 ### 6，如何实现PC端QT界面点击按钮执行机器人launch文件？
