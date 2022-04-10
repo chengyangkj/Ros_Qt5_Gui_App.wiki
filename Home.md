@@ -47,4 +47,7 @@ https://blog.csdn.net/weixin_43436587/article/details/107711866
 ● 本机IP：即ROS_IP 软件运行的机器的IP 如果是单机通讯填127.0.0.1即可 注意 此ip填错 会导致只能单向通讯 导致收不到远程小车的话题信息 却有话题列表的现象
 ● 勾选使用环境变量连接就不使用界面设置的ROS_IP与ROS_MASTER_URI,需要在环境变量文件（~/.bashrc）配置好多机通讯环境变量，并且需要在终端使用rosrun打开软件，否则会导致连接失败
 ### 14， jetson nano 编译报 Project 'cv_bridge' specifies '/usr/include/opencv' as an include dir,   which is not found
-编辑 /opt/ros/melodic/share/cv_bridge/cmake/cv_bridgeConfig.cmake文件，将所有的opencv改为opencv4
+编辑 /opt/ros/melodic/share/cv_bridge/cmake/cv_bridgeConfig.cmake文件，将如下一行：
+set(_include_dirs "include;/usr/include;/usr/include/opencv")
+改为：
+set(_include_dirs "include;/usr/include;/usr/include/opencv4")
