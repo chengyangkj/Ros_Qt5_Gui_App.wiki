@@ -49,5 +49,6 @@ source /home/xxxx/catkin_ws/devel/setup.bash
 set(_include_dirs "include;/usr/include;/usr/include/opencv")
 改为：
 set(_include_dirs "include;/usr/include;/usr/include/opencv4")
-如果还不行的话需要手动编译cv_bridge:
+
+如果修改后还不行的话需要手动编译cv_bridge:
 [解决jetson nano cv_bridge问题](https://blog.csdn.net/double_ZZZ/article/details/113254903)
