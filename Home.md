@@ -40,14 +40,14 @@ source /home/xxxx/catkin_ws/devel/setup.bash
 ### 11，订阅图像话题 显示图像功能 图像显示卡顿
 1，改用订阅压缩后的图像话题
 2，如果订阅压缩后的图像话题还是卡顿，可能是订阅的话题过多导致卡顿 参考github qnode代码，使用ros::AsyncSpinner多线程spin
-### 12，jetson nano报opencv错误
-https://blog.csdn.net/weixin_43436587/article/details/107711866
-### 13，关于多机通讯，即连接不是rosmaster问题
+### 12，关于多机通讯，即连接不是rosmaster问题
 ● 主节点地址：即ROS_MASTER_URI ROS多机通讯主节点地址，如果只是单机通讯填127.0.0.1即可
 ● 本机IP：即ROS_IP 软件运行的机器的IP 如果是单机通讯填127.0.0.1即可 注意 此ip填错 会导致只能单向通讯 导致收不到远程小车的话题信息 却有话题列表的现象
 ● 勾选使用环境变量连接就不使用界面设置的ROS_IP与ROS_MASTER_URI,需要在环境变量文件（~/.bashrc）配置好多机通讯环境变量，并且需要在终端使用rosrun打开软件，否则会导致连接失败
-### 14， jetson nano 编译报 Project 'cv_bridge' specifies '/usr/include/opencv' as an include dir,   which is not found
+### 13， jetson nano 编译报 Project 'cv_bridge' specifies '/usr/include/opencv' as an include dir,   which is not found
 编辑 /opt/ros/melodic/share/cv_bridge/cmake/cv_bridgeConfig.cmake文件，将如下一行：
 set(_include_dirs "include;/usr/include;/usr/include/opencv")
 改为：
 set(_include_dirs "include;/usr/include;/usr/include/opencv4")
+如果还不行的话需要手动编译cv_bridge:
+[解决jetson nano cv_bridge问题](https://blog.csdn.net/double_ZZZ/article/details/113254903)
